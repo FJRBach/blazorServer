@@ -1,0 +1,18 @@
+﻿<h3>@Apellido1, @Name</h3>
+
+@code {
+	[Parameter]
+	public string Name { get; set; }
+	[Parameter]
+	public string Apellido1 { get; set; }
+	[Parameter]
+	public string Apellido2 { get; set; }
+
+	/* 
+	 * FragmentoDirecciones se utiliza para poder listar después en la Page DirectorioPersonas, a través del code behind
+	 */
+
+	[Parameter]
+	public RenderFragment FragmentoDirecciones { get; set; }
+
+}

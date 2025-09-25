@@ -1,0 +1,29 @@
+﻿@page "/compadre"
+
+<h2 class="text-center">Trabajo de componente Hijo con el Componente actual (Padre). Usando RenderFragment</h2>
+
+<CompHijo Mensaje="Primer mensaje que se envía desde el componente padre">
+	<ContenidoHijo>
+		RenderFragment enviado desde el CompPadre
+	</ContenidoHijo>
+</CompHijo>
+<hr />
+
+<CompHijo ManageOnClick="MostrarMensaje">
+	<ContenidoHijo/>
+</CompHijo>
+
+<h5>@textMsj</h5>
+<h4>Esta sección pertenece al segundo componente hijo que se comunica con el CompHijo; recibe como parametro MsjSegundoCompHijo y dicho componente, se implementa en este componente Padre</h4>
+<CompHijo Mensaje="Segundo mensaje del compHijo desde el CompPadre" MsjSegundoComponenteHijo="Aquí va el mensaje del segundoCompHijo y se recibe dentro del compHijo, para implementarse en CompPadre"></CompHijo>
+<hr>
+
+
+@code {
+	private string textMsj = "";
+	private void MostrarMensaje(MouseEventArgs e)
+	{
+		textMsj = "Se mandó este mensaje desde callback";
+	}
+
+}

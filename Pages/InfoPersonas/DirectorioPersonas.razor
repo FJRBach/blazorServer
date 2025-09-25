@@ -1,0 +1,22 @@
+﻿@page "/directorio-personas"
+<h3>Directorio Personas</h3>
+
+<div class="row">
+	@foreach (var persona in Personas)
+	{
+		<div class="col-4">
+			<ComponentePersona Name="@persona.Name" Apellido1="@persona.Apellido1" Apellido2="@persona.Apellido2">
+				<FragmentoDirecciones >
+					@if (persona.direcciones.Count > 0)
+					{
+						<h3>Direcciones</h3>
+					}
+					@foreach (var direccion in persona.direcciones)
+					{
+						<ComponenteDirecciones direccion="@direccion"></ComponenteDirecciones>
+					}
+				</FragmentoDirecciones>
+			</ComponentePersona>
+		</div>
+	}
+</div>

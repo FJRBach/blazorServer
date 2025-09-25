@@ -1,0 +1,67 @@
+﻿@page "/formulario"
+@inject NavigationManager Navigation
+
+
+<h3>Formulario</h3>
+
+<p>Nombre: @producto.Nombre</p>
+<p>Descripción: @producto.Descripcion</p>
+
+<EditForm Model="producto" OnValidSubmit="ManageOnSubmit">
+
+	<!-- Habilitar validaciones y resumen de las validaciones que no se cumplieron -->
+	<DataAnnotationsValidator></DataAnnotationsValidator>
+	<ValidationSummary></ValidationSummary>
+
+	<p>
+		<label>
+			Nombre:
+			<InputText id="nombre" @bind-Value="producto.Nombre"></InputText>
+		</label>
+
+		<label>
+			Descripción:
+			<InputText id="descripcion" @bind-Value="producto.Descripcion"></InputText>
+		</label>
+
+		<label>
+			Cantidad:
+			<InputNumber id="cantidad" @bind-Value="producto.Cantidad"></InputNumber>
+		</label>
+
+		<label>
+			Disponible:
+			<InputCheckbox id="activo" @bind-Value="producto.Activo"></InputCheckbox>
+		</label>
+
+	</p>
+
+	<button class="btn btn-success">Guardar producto</button>
+</EditForm>
+<hr />
+<h4>@resultado</h4>
+<br />
+<p>Nombre: @producto.Nombre</p>
+<p>Descripción: @producto.Descripcion</p>
+<p>Cantidad: @producto.Cantidad</p>
+<p>Disponibilidad: @producto.Activo</p>
+<hr />
+<p>El siguiente formulario, integra la mayoría de tipo de datos...para descubrirlo haz clic en el botón de abajo</p>
+<button class="btn btn-outline-success" @onclick="NavegarFormData">Navegar hacía formulario</button>
+
+
+@code {
+	private Producto producto = new Producto();
+	private string resultado = "";
+
+	private void ManageOnSubmit()
+	{
+		resultado = "Un nuevo producto ha sido creado";
+		producto = new Producto();
+	}
+
+	private void NavegarFormData()
+	{
+		Navigation.NavigateTo("/tipos-datos");
+	}
+}

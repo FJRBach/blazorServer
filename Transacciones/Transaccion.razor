@@ -1,0 +1,27 @@
+﻿
+<button class="btn btn-outline-primary mx-2" @onclick="TransaccionSuccess">
+	<span class="oi oi-arrow-circle-top"></span>Aprobar
+</button>
+
+
+<button class="btn btn-outline-success mx-2" @onclick="TransaccionDecline">
+	<span class="oi oi-arrow-circle-top"></span>Declinar
+</button>
+
+@code {
+	[Parameter]
+	public EventCallback<string> OnTransaccion { get; set; }
+
+	private void TransaccionSuccess()
+	{
+		OnTransaccion.InvokeAsync("Aprobada");
+
+	}
+
+	private void TransaccionDecline()
+	{
+		OnTransaccion.InvokeAsync("Declinada");
+
+	}
+
+}

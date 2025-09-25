@@ -1,0 +1,48 @@
+﻿@page "/"
+
+<PageTitle>Index</PageTitle>
+
+<h1>Hello, world!</h1>
+
+Welcome to your new app.
+<hr />
+<SurveyPrompt Title="Eventos" />
+
+@if (transaccionAprobada)
+{
+	<h3 class="text-warning">Transacción ha sido aprobada</h3>
+}
+@if (transaccionDeclinada)
+{
+	<h3 class="text-danger">Transacción ha sido declinada</h3>
+}
+
+@if (transaccionAprobada == false && transaccionDeclinada == false)
+{
+	<div class="row">
+		<div class="col-12">
+			<BlazorServer.Transacciones.Transaccion OnTransaccion="ManagerOnTransaction" />
+		</div>
+	</div>
+}
+
+@code {
+	private bool transaccionAprobada = false;
+	private bool transaccionDeclinada = false;
+
+	private void ManagerOnTransaction(string resultado)
+	{
+		switch (resultado)
+		{
+			case "Aprobada": 
+				transaccionAprobada = true;
+				break;
+			case "Declinada":
+				transaccionDeclinada = true;
+				break;
+			default:
+				break;
+		}
+	}
+
+}

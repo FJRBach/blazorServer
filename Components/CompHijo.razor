@@ -1,0 +1,27 @@
+﻿<div class="row">
+	<div class="col-6 offset-3">
+		<h3 class="alert alert-success">@Mensaje</h3>
+		@if (ContenidoHijo != null )
+		{
+			<h4 class="alert alert-info">@Mensaje</h4>
+		}
+
+		<button class="btn btn-success " @onclick="ManageOnClick">Botón para click</button>
+	</div>
+</div>
+
+<SegundoCompHijo MsjSegundoComponenteHijo="@MsjSegundoComponenteHijo"></SegundoCompHijo>
+
+
+@code
+{
+	[Parameter]
+	public string Mensaje { get; set; }
+	[Parameter]
+	public RenderFragment ContenidoHijo { get; set; }
+	[Parameter]
+	public EventCallback<MouseEventArgs> ManageOnClick { get; set; }
+	[Parameter]
+	public string MsjSegundoComponenteHijo { get; set; }
+
+}
